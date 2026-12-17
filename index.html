@@ -1,205 +1,212 @@
-<!doctype html><html lang="pt-BR"><head><link rel="preload" as="image" href="camp.png"><link rel="icon" href="data:,"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Auralis RPG V1.18</title><style>body{margin:0;background:#101c24;color:#f4f0e6;font:16px system-ui;display:grid;min-height:100vh;place-items:center}main{text-align:center;max-width:90vw}progress{width:min(340px,80vw);accent-color:#d5b87d}</style><style>
-#aurIntro{position:fixed;inset:0;z-index:100010;background:radial-gradient(ellipse at 75% 10%,#385a65,#10252f 50%,#09171e);color:#f8f1de;display:grid;place-items:center;overflow:auto;padding:22px;box-sizing:border-box;font:15px system-ui;line-height:1.55}
-#aurIntro[hidden]{display:none!important}#aurIntro .aurIntroBody{width:min(780px,100%);margin:auto;text-align:left}#aurIntro h1{font:700 clamp(32px,6vw,56px) Georgia,serif;letter-spacing:.08em;margin:0;color:#f1d49a}#aurIntro h2{font:600 20px Georgia,serif;color:#ead19e;margin:16px 0 4px}#aurIntro p{margin:8px 0}#aurIntro .aurChoices{display:flex;gap:12px;margin:12px 0;flex-wrap:wrap}#aurIntro .aurChoice{flex:1;min-width:120px;display:flex;align-items:center;gap:12px;background:#233943;color:#fff;border:1px solid #77948e;border-radius:12px;padding:8px;cursor:pointer;text-align:left}#aurIntro .aurChoice[aria-pressed=true]{border:2px solid #f1d49a;background:#3e4f45}#aurIntro .aurChoice img{height:104px;width:80px;object-fit:contain;background:#c4c9c6;border-radius:6px}#aurIntro progress{width:100%;height:12px;accent-color:#e2c184}#aurIntro .aurEnter{width:100%;margin:10px 0;padding:12px;border:0;border-radius:8px;background:#e4c78f;color:#182b2b;font:700 16px system-ui;cursor:pointer}#aurIntro button:disabled{opacity:.45;cursor:default}#aurIntro small{color:#c4d2d3}#aurIntro #aurLoadMsg{min-height:24px;color:#e5d7b9}
-</style><style>@font-face{font-family:AuralisTitle;src:url('titulo.ttf') format('truetype');font-display:swap}
-#aurIntro{position:fixed;inset:0;z-index:100010;padding:0;display:block;overflow:hidden;background:#172329;color:#fff2d8;font:15px Georgia,serif;isolation:isolate}#aurIntro[hidden],#aurIntro [hidden]{display:none!important}
-#aurIntro *{box-sizing:border-box}#aurIntro .aur90Backdrop{position:absolute;inset:0;background:url('camp.png') center/cover no-repeat;z-index:-3}#aurIntro .aur90Shade{position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#101a23b0 0%,#101a2320 48%,#0d171a08 60%,#0d171a8c 100%),linear-gradient(0deg,#0a131be8,transparent 25%,transparent 80%,#30231f24)}
-#aurIntro .aur90Brand{position:absolute;left:8%;top:5%;width:40%;text-align:center;text-shadow:0 3px 25px #24160a99}#aurIntro .aur90Brand>span{font:10px system-ui;letter-spacing:.42em;color:#f7ddad}#aurIntro h1{font:400 clamp(86px,10vw,160px)/1.05 AuralisTitle,Georgia,serif;letter-spacing:.025em;color:#fff1d1;margin:14px 0 0}#aurIntro .aur90Rule{display:flex;align-items:center;gap:18px;justify-content:center;color:#dbb877;font-size:14px;margin-top:-6px}#aurIntro .aur90Rule:before,#aurIntro .aur90Rule:after{content:'';height:1px;width:29%;background:linear-gradient(90deg,transparent,#e5bf7d)}#aurIntro .aur90Rule:after{transform:rotate(180deg)}
-#aurIntro .aur90Nav{position:absolute;top:43%;left:12%;width:33%;display:grid;gap:12px}#aurIntro button{cursor:pointer;font:inherit}#aurIntro .aur90Nav button{position:relative;text-align:left;color:#fff1d8;border:0;border-radius:0;background:transparent;padding:12px 20px;margin:0;font:small-caps 27px Georgia,serif;letter-spacing:.055em;text-shadow:0 2px 10px #0009;transition:background .2s,transform .2s}#aurIntro .aur90Nav button:before{content:'\25c6';position:absolute;left:-10px;top:20px;font-size:10px;color:#e5bd74;opacity:0}#aurIntro .aur90Nav button:hover,#aurIntro .aur90Nav button:focus-visible{background:linear-gradient(90deg,#c79a5233,transparent);transform:translateX(7px);outline:none}#aurIntro .aur90Nav button:hover:before,#aurIntro .aur90Nav button:focus-visible:before{opacity:1}#aurIntro .aur90Nav button span{display:block;font:11px system-ui;letter-spacing:.09em;margin-top:7px;color:#d4c8b4}#aurIntro button:disabled{opacity:.55;cursor:wait}
-#aurIntro .aur90Hero{position:absolute;right:2%;top:25%;width:29%;height:66%;background:radial-gradient(ellipse at 50% 65%,#11212455,transparent 68%)}#aurIntro .aur90HeroTop{text-align:center;font:10px system-ui;letter-spacing:.28em;color:#ecd3a4}#aur90Viewport{position:relative;width:100%;height:calc(100% - 78px);min-height:180px;touch-action:pan-y;cursor:grab}#aur90Viewport canvas{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;z-index:0!important}#aur90ModelStatus{position:absolute;top:48%;width:100%;text-align:center;font:12px system-ui;color:#d3c4a9}#aurIntro .aur90Picker{display:flex;align-items:center;justify-content:center;gap:18px;text-align:center}#aurIntro .aur90Picker button{background:#15202677;color:#f3d7a2;border:1px solid #b9955566;border-radius:50%;width:38px;height:38px;font:28px Georgia;margin:0;padding:0}#aurIntro .aur90Picker strong{font:small-caps 19px Georgia;letter-spacing:.1em}#aurIntro .aur90Picker small{display:block;font:9px system-ui;letter-spacing:.05em;color:#d8c7ab;margin-top:7px}
-#aurIntro .aur90Footer{position:absolute;left:4%;right:4%;bottom:3%;display:flex;justify-content:space-between;align-items:center;gap:12px;font:9px system-ui;letter-spacing:.15em;color:#d2c0a0}#aur90Status{max-width:45%;text-align:center;letter-spacing:.04em}#aurIntro dialog{color:#f8ead4;background:linear-gradient(145deg,#263733fa,#101c24fc);border:1px solid #bb995e88;border-radius:7px;padding:32px;width:min(640px,92vw);max-height:90vh;overflow:auto;box-shadow:0 25px 100px #0009;font:14px system-ui}#aurIntro dialog::backdrop{background:#080e16aa;backdrop-filter:blur(7px)}#aurIntro dialog small{font:9px system-ui;letter-spacing:.25em;color:#d8b879}#aurIntro dialog h2{font:32px Georgia;color:#f5deb3;margin:10px 0 25px}#aurIntro .aur90Close{position:absolute;right:14px;top:12px;border:0;background:transparent;color:#f3dfbf;font:28px Georgia;padding:0;margin:0}#aurIntro .aur90SettingsGrid{display:grid;grid-template-columns:1fr 1fr;gap:20px 24px}#aurIntro .aur90SettingsGrid label{display:block;margin:0;font:12px system-ui;color:#e5d9c7}#aurIntro select{display:block;margin-top:8px;width:100%;background:#101b20;color:#f6e4c6;border:1px solid #8c795d88;border-radius:4px;padding:10px}#aurIntro input[type=range]{display:block;width:100%;margin-top:14px;accent-color:#d4ad6e}#aurIntro input[type=checkbox]{display:block;margin-top:16px;accent-color:#d4ad6e;width:19px;height:19px}#aurIntro output{float:right;color:#d6b77f}#aurIntro .aur90DialogActions{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}#aurIntro .aur90DialogActions button{background:#d8bb80;color:#142126;border:1px solid #d8bb80;padding:10px 15px;font:12px system-ui;border-radius:4px;margin:0}#aurIntro .aur90DialogActions button:not(:last-child){background:transparent;color:#e4d2b3;border-color:#a18c6655}#aurIntro .aur90Note{font:10px system-ui;color:#aebbb5;margin-top:18px}#aurIntro :focus-visible{outline:2px solid #ffe1a0;outline-offset:5px}
-.aur90Embers{position:absolute;inset:0;pointer-events:none;z-index:-1;overflow:hidden}.aur90Embers i{position:absolute;width:3px;height:3px;background:#ffb85d;box-shadow:0 0 9px #ff9a37;border-radius:50%;left:51%;bottom:20%;animation:aur90Float 7s linear infinite;animation-delay:calc(var(--i)*-.39s);opacity:0}@keyframes aur90Float{0%{transform:translate(0,0);opacity:0}20%{opacity:.8}100%{transform:translate(calc(var(--i)*5px - 40px),-260px);opacity:0}}#aurIntro.aur90Reduced *{animation:none!important;transition:none!important}body.aurBooting>#bootBanner{display:none!important}body:has(#aurIntro:not([hidden])){overflow:hidden}
-@media(max-width:760px){#aurIntro .aur90Brand{left:3%;width:64%;top:7%}#aurIntro h1{font-size:90px}#aurIntro .aur90Brand>span{font-size:8px;letter-spacing:.22em}#aurIntro .aur90Nav{left:5%;top:43%;width:49%;gap:9px}#aurIntro .aur90Nav button{font-size:21px;padding:10px}#aurIntro .aur90Nav button span{font-size:9px}#aurIntro .aur90Hero{width:46%;right:0;top:29%;height:60%}#aurIntro .aur90Picker{gap:6px}#aurIntro .aur90Picker small{font-size:8px;max-width:110px}#aurIntro .aur90Picker strong{font-size:15px}#aurIntro .aur90Footer{font-size:7px;letter-spacing:.02em;bottom:2%}#aurIntro .aur90Footer>span:first-child{display:none}#aur90Status{max-width:65%}#aurIntro .aur90SettingsGrid{gap:16px}#aurIntro dialog{padding:24px}}
-</style><style>#aurIntro .aur90Nav{gap:3px!important;top:39%!important}
-#aurIntro .aur90Nav button{padding:8px 12px!important}
-#device117{position:absolute;top:max(12px,env(safe-area-inset-top));right:3%;background:#102326eb;color:#ffe8b0;border:1px solid #bb995b;border-radius:24px;padding:9px 14px;font:600 15px Georgia;z-index:20}
-#aurIntro .aur90Footer{pointer-events:none}
-#aurIntro #aur90Status{color:#ffe6af!important}
-html[data-mode=mobile] .aur90Embers{display:none!important}
-@media(max-height:630px),(max-width:620px){
-#aurIntro .aur90Nav button span,#aurIntro .aur90Footer span:first-child,#aurIntro .aur90Footer span:last-child{display:none!important}
-#aurIntro .aur90Nav{top:38%!important;left:5%!important;width:49%!important;transform:none!important;gap:0!important}
-#aurIntro .aur90Nav button{font-size:clamp(15px,4.7vh,21px)!important;min-height:35px!important;padding:5px 8px!important}
-#aurIntro h1{font-size:min(16vh,16vw)!important}
-#aurIntro .aur90Footer{bottom:1%!important;justify-content:center!important}
-#aurIntro #aur90Status{font-size:12px!important;letter-spacing:0}
-#aur90Dialog{max-height:90dvh!important;overflow:auto!important}
-#device117{font-size:13px;padding:8px 10px;top:7px}
-}
-@media(orientation:portrait) and (max-width:620px){
-#aurIntro .aur90Brand{top:11%!important;left:5%!important;width:90%!important}
-#aurIntro .aur90Nav{top:33%!important;width:90%!important}
-#aurIntro .aur90Nav button{text-align:center!important;min-height:44px!important}
-#aurIntro .aur90Hero{top:64%!important;bottom:6%!important;left:8%!important;width:84%!important;height:auto!important}
-#aurIntro .aur90HeroTop,#aur90Viewport{display:none!important}
-}
-#aurIntro select#device117{width:auto;margin:0;background:#102326eb;color:#ffe8b0;border:1px solid #bb995b;border-radius:24px;padding:8px 12px;font:600 14px Georgia;max-width:48vw}
-@media(max-height:500px){#aurIntro select#device117{right:2%;top:8px;font-size:13px}#aurIntro .aur90Brand{top:7%!important}}
-@media(min-height:631px) and (max-height:800px){#aurIntro .aur90Nav{top:35%!important;gap:0!important}#aurIntro .aur90Nav button{padding:5px 12px!important}}
-</style><script>(()=>{
-const q=new URLSearchParams(location.search);
-const ua=navigator.userAgent;
-const touch=navigator.maxTouchPoints>0;
-const mobile=!!navigator.userAgentData?.mobile||/Android|iPhone|iPad|iPod|Mobile/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)||(touch&&matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<750&&!/Windows NT/.test(ua));
-const auto=q.get('simular')==='celular'&&window!==top?'mobile':mobile?'mobile':'pc';
-let choice='auto';
-try{choice=localStorage.getItem('auralis.device117')||'auto'}catch{}
-if(!['auto','pc','mobile'].includes(choice))choice='auto';
-window.isPhone117=(choice==='auto'?auto:choice)==='mobile';
-document.documentElement.dataset.mode=isPhone117?'mobile':'pc';
-window.addEventListener('DOMContentLoaded',()=>{
- const select=document.getElementById('device117');
- if(!select)return;
- select.options[0].textContent='Auto · '+(auto==='mobile'?'Celular':'PC');
- select.value=choice;
- select.onchange=()=>{
-  choice=select.value;
-  try{localStorage.setItem('auralis.device117',choice)}catch{}
-  window.isPhone117=(choice==='auto'?auto:choice)==='mobile';
-  document.documentElement.dataset.mode=isPhone117?'mobile':'pc';
-  window.refreshMode117();
- };
- document.getElementById('party117').onclick=()=>{
-  window.party117Requested=true;window.__aur90Launch?.('party');
- };
-});
-})();
-</script></head><body><main hidden><h1>Auralis RPG</h1><p>V1.18 &mdash; Povos de Auralis</p><progress id="oldbar" max="100" value="0"></progress><p id="oldmsg">Preparando o jogo...</p></main><section id="aurIntro" aria-label="Menu principal de Auralis">
- <div class="aur90Backdrop"></div><div class="aur90Shade"></div><div class="aur90Embers" aria-hidden="true"></div>
- <header class="aur90Brand"><span>UM MUNDO ALÉM DAS NUVENS</span><h1>Auralis</h1><div class="aur90Rule">&#10022;</div></header>
- <select id="device117" aria-label="Modo de jogo"><option value="auto">Automático</option><option value="pc">PC</option><option value="mobile">Celular</option></select><nav class="aur90Nav" aria-label="Menu principal"><button id="aur90Continue" hidden>Continuar <span>Retorne à sua jornada</span></button><button id="aur90New">Novo jogo <span>Uma nova aventura começa</span></button><button id="party117">Multijogador</button><button id="aur90Settings">Configurações <span>Prepare o seu mundo</span></button></nav>
- <aside class="aur90Hero" aria-label="Escolha de personagem"><div class="aur90HeroTop">SEU AVENTUREIRO</div><div id="aur90Viewport"><span id="aur90ModelStatus">Escolha seu aventureiro</span></div><div class="aur90Picker"><button id="aur90Prev" aria-label="Personagem anterior">‹</button><div><strong id="aur90Gender">Masculino</strong><small>Escolha quem viverá esta jornada</small></div><button id="aur90Next" aria-label="Próximo personagem">›</button></div></aside>
- <footer class="aur90Footer"><span>&#10023; &nbsp; OS ECOS DA GRANDE RUPTURA</span><span id="aur90Status" role="status" aria-live="polite"></span><span>V1.18 · AURALIS RPG</span></footer>
- <dialog id="aur90Dialog" aria-labelledby="aur90SettingsTitle"><form method="dialog"><button class="aur90Close" aria-label="Fechar configurações">×</button></form><small>AJUSTE SUA EXPERIÊNCIA</small><h2 id="aur90SettingsTitle">Configurações</h2><div class="aur90SettingsGrid">
- <label>Qualidade gráfica<select data-setting="profile"><option value="performance">Econômico</option><option value="balanced">Equilibrado</option><option value="high">Alto</option><option value="ultra">Ultra</option></select></label>
- <label>Densidade da vegetação<select data-setting="density"><option value="0.35">Baixa</option><option value="0.65">Média</option><option value="1">Alta</option><option value="1.3">Abundante</option></select></label>
- <label>Sombras<select data-setting="shadows"><option value="off">Desativadas</option><option value="economy">Baixas</option><option value="balanced">Médias</option><option value="high">Altas</option></select></label>
- <label>Resolução dinâmica<input data-setting="dynamic" type="checkbox"></label>
- <label>Volume geral <output data-value="volume"></output><input data-setting="volume" type="range" min="0" max="100"></label>
- <label>Efeitos sonoros <output data-value="effects"></output><input data-setting="effects" type="range" min="0" max="100"></label>
- <label>Sensibilidade da câmera <output data-value="sensitivity"></output><input data-setting="sensitivity" type="range" min="25" max="250" step="5"></label>
- <label>Reduzir movimento<input data-setting="reducedMotion" type="checkbox"></label>
- </div><div class="aur90DialogActions"><button id="aur90Fullscreen">Tela cheia</button><button id="aur90Defaults">Restaurar padrão</button><button id="aur90Done">Concluir</button></div><p class="aur90Note">Preferências salvas automaticamente neste navegador.</p></dialog>
- <dialog id="aur90Confirm"><h2>Começar outra jornada?</h2><p>O progresso atual será substituído. Uma cópia de segurança será preservada neste navegador.</p><div class="aur90DialogActions"><button id="aur90CancelNew">Voltar</button><button id="aur90ConfirmNew">Começar novo jogo</button></div></dialog>
- <div hidden><progress id="bar" max="100"></progress><p id="msg"></p><progress id="aurLoadBar" max="100"></progress><p id="aurLoadMsg"></p><button id="aurEnter"></button></div>
-</section>
-<script>(()=>{
- const $=id=>document.getElementById(id),root=$('aurIntro');
- let defaults={profile:'balanced',density:1,shadows:'balanced',dynamic:true,volume:65,effects:80,sensitivity:100,reducedMotion:matchMedia('(prefers-reduced-motion: reduce)').matches};
- let settings={...defaults};try{settings={...defaults,...JSON.parse(localStorage.getItem('auralis.v090.menu')||'{}')};}catch{}
- window.__aur90Settings=settings;
- function saved(){for(const key of ['auralis.v05530.adventure','auralis.v05530.adventure.backup'])try{const p=JSON.parse(localStorage.getItem(key));if(p?.version===1&&p.player&&[p.player.x,p.player.y,p.player.z].every(Number.isFinite))return p;}catch{}return null;}
- window.__aur90Saved=saved();$('aur90Continue').hidden=!window.__aur90Saved;
- window.__aurSelectedAvatar=window.__aurSelectedAvatar||window.__aur90Saved?.player?.gender||'male';
- function choose(g){window.__aurSelectedAvatar=g;$('aur90Gender').textContent=g==='female'?'Feminino':'Masculino';window.__aur90Preview?.(g);}
- choose(window.__aurSelectedAvatar);
- for(const id of ['aur90Prev','aur90Next'])$(id).onclick=()=>choose(window.__aurSelectedAvatar==='male'?'female':'male');
- function sync(){for(const e of root.querySelectorAll('[data-setting]')){const k=e.dataset.setting;if(e.type==='checkbox')e.checked=!!settings[k];else e.value=String(settings[k]);const out=root.querySelector('[data-value="'+k+'"]');if(out)out.textContent=settings[k]+'%';}root.classList.toggle('aur90Reduced',settings.reducedMotion);}
- function persist(){window.__aur90Settings=settings;try{localStorage.setItem(isPhone117?'auralis.mobile117.menu':'auralis.v090.menu',JSON.stringify(settings));}catch{$('aur90Status').textContent='Não foi possível salvar as preferências neste navegador.';}sync();window.__aur90Apply?.(settings);}
- for(const e of root.querySelectorAll('[data-setting]'))e.oninput=()=>{settings[e.dataset.setting]=e.type==='checkbox'?e.checked:e.tagName==='SELECT'&&e.dataset.setting!=='density'?e.value:Number(e.value);persist();};
- $('aur90Settings').onclick=()=>{$('aur90Dialog').showModal();};
- $('aur90Done').onclick=()=>$('aur90Dialog').close();
- $('aur90Defaults').onclick=()=>{settings={...defaults};persist();};
- $('aur90Fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{$('aur90Status').textContent='Tela cheia indisponível neste navegador.';}};
- function request(mode){if(window.__aur90Busy)return;window.__aur90Requested=mode;if(mode==='continue'&&window.__aur90Saved?.player?.gender)choose(window.__aur90Saved.player.gender);$('aur90Status').textContent='Preparando sua jornada…';window.__aur90Launch?.(mode);}
- $('aur90Continue').onclick=()=>request('continue');
- $('aur90New').onclick=()=>{if(window.__aur90Saved)$('aur90Confirm').showModal();else request('new');};
- $('aur90CancelNew').onclick=()=>$('aur90Confirm').close();
- $('aur90ConfirmNew').onclick=()=>{try{
-  const keys=['auralis.v05530.adventure','auralis.v05530.adventure.backup','auralis.v045.bag','auralis.v0451.economy','auralis.v0452.wear','auralis.v047.life','auralis.v0483.builds'];
-  const backup={};for(const k of keys){const v=localStorage.getItem(k);if(v!==null)backup[k]=v;}
-  localStorage.setItem('auralis.v090.previousAdventure',JSON.stringify(backup));
-  sessionStorage.setItem('auralis.v090.pendingNew',window.__aurSelectedAvatar);
-  for(const k of keys)localStorage.removeItem(k);location.reload();
- }catch{$('aur90Confirm').close();$('aur90Status').textContent='Não foi possível preservar a aventura atual. Libere espaço e tente novamente.';}};
- for(let i=0;i<18;i++){const ember=document.createElement('i');ember.style.setProperty('--i',i);root.querySelector('.aur90Embers').append(ember);}
- if(!window.__aur90InputGuard){window.__aur90InputGuard=true;addEventListener('keydown',e=>{if(document.getElementById('aurIntro')?.hidden===false)e.stopImmediatePropagation();},true);}
- const pcDefaults={...defaults};
- window.refreshMode117=()=>{
- defaults=isPhone117?{...pcDefaults,profile:'performance',density:.35,shadows:'economy'}:{...pcDefaults};
- settings={...defaults};try{Object.assign(settings,JSON.parse(localStorage.getItem(isPhone117?'auralis.mobile117.menu':'auralis.v090.menu')||'{}'))}catch{}
- if(isPhone117)Object.assign(settings,{profile:'performance',density:.35,shadows:'economy',dynamic:true});
- for(const e of root.querySelectorAll('[data-setting]'))if(['profile','density','shadows','dynamic'].includes(e.dataset.setting))e.disabled=isPhone117;
- window.__aur90Settings=settings;sync()
- };refreshMode117();try{const pending=sessionStorage.getItem('auralis.v090.pendingNew');if(pending){choose(pending);window.__aur90Requested='new';}}catch{}
- if(window.__aur90Requested)$('aur90Status').textContent='Preparando sua jornada…';
-})();
-</script><script>
-document.querySelectorAll("[data-avatar]").forEach(b=>b.onclick=()=>{window.__aurSelectedAvatar=b.dataset.avatar;document.querySelectorAll("[data-avatar]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));});
-
-'use strict';
-window.addEventListener('DOMContentLoaded',async()=>{
- const bar=document.getElementById('bar'),msg=document.getElementById('msg');
- try{
-  if(typeof DecompressionStream!=='function')throw Error('Use a recent Chrome or Edge version.');
-  if(!window.__aur90Requested&&!window.party117Requested)await new Promise(r=>window.__aur90Launch=r);
-  window.__aur90Launch=null;
-  document.querySelectorAll('#aurIntro button,#device117').forEach(b=>b.disabled=true);
-  const status=document.getElementById('aur90Status');status.textContent='Preparando arquivos…';
-  const profile=await fetch(isPhone117?'mobile118.json':'pc118.json').then(r=>r.json());
-  const {packs,meta}=profile;
-
-  // Only content-addressed resources use a persistent HTTP cache.
-  const depth=isPhone117?2:4,queue=[];
-  const models118=new Map();
-  const assetURL=(b,i)=>{const key='auralis-model:'+i;models118.set(key,b.byteLength===b.buffer.byteLength?b.buffer:b.slice().buffer);return key};
-  window.models118=models118;
-  async function getBin(i){
-    const file=packs[i], hashed=/^a?[a-f0-9]{16}\.bin$/.test(file);
-    for(let n=0;n<3;n++){
-      try{
-        const res=await fetch(file,{cache:n?'reload':hashed?'force-cache':'default'});
-        if(!res.ok)throw Error(String(res.status));
-        const bytes=new Uint8Array(await res.arrayBuffer());
-        if(!bytes.length)throw Error('vazio');
-        return bytes;
-      }catch(err){
-        if(n===2)throw Error('Falha ao baixar pacote '+(i+1)+' · '+err.message);
-        await new Promise(r=>setTimeout(r,500*(n+1)));
-      }
-    }
-  }
-  let packet=0,position=0,current=null;
-  function prime(){
-    while(queue.length<depth && packet<packs.length){
-      queue.push(getBin(packet++).catch(error=>({error})));
-    }
-  }
-  async function take(){
-    const result=await queue.shift();
-    if(result.error)throw result.error;
-    prime();return result;
-  }
-  prime();
-  let paint=performance.now();
-  async function inflate(b){return new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer());}
-  function to64(b){if(typeof b.toBase64==='function')return b.toBase64();let a=[];for(let i=0;i<b.length;i+=24576)a.push(btoa(String.fromCharCode(...b.subarray(i,i+24576))));return a.join('');}
-  const utf=new TextDecoder('utf-8',{fatal:true}),assets=new Array(meta.length);
-  for(let i=0;i<meta.length;i++){
-   const [size,rawSize,method,mode,prefix,hash]=meta[i];
-   if(!current||position===current.length){
-    current=null;current=await take();position=0;
-   }
-   let b=current.subarray(position,position+size);position+=size;
-   if(method)b=await inflate(b);
-   if(b.length!==rawSize)throw Error('Invalid asset length '+i);
-   if(globalThis.crypto?.subtle){const digest=await crypto.subtle.digest('SHA-256',b);const hex=Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,'0')).join('');if(hex!==hash)throw Error('Corrupt asset '+i);}
-   assets[i]=mode===1&&prefix.startsWith('data:model/gltf-binary')?assetURL(b,i):mode===2?(b.length===current.length?b:b.slice()):mode===1?prefix+to64(b):utf.decode(b);
-   if(performance.now()-paint>48||i===meta.length-1){paint=performance.now();bar.value=34*(i+1)/meta.length;status.textContent=msg.textContent='Carregando recursos: '+(i+1)+' / '+meta.length;await new Promise(r=>setTimeout(r,0));}
+<!doctype html><html lang="pt-BR"><head><link rel="preload" as="image" href="camp.png"><link rel="icon" href="data:,"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Auralis RPG V1.19</title><style>body{margin:0;background:#101c24;color:#f4f0e6;font:16px system-ui;display:grid;min-height:100vh;place-items:center}main{text-align:center;max-width:90vw}progress{width:min(340px,80vw);accent-color:#d5b87d}</style><style>
+#aurIntro{position:fixed;inset:0;z-index:100010;background:radial-gradient(ellipse at 75% 10%,#385a65,#10252f 50%,#09171e);color:#f8f1de;display:grid;place-items:center;overflow:auto;padding:22px;box-sizing:border-box;font:15px system-ui;line-height:1.55}
+#aurIntro[hidden]{display:none!important}#aurIntro .aurIntroBody{width:min(780px,100%);margin:auto;text-align:left}#aurIntro h1{font:700 clamp(32px,6vw,56px) Georgia,serif;letter-spacing:.08em;margin:0;color:#f1d49a}#aurIntro h2{font:600 20px Georgia,serif;color:#ead19e;margin:16px 0 4px}#aurIntro p{margin:8px 0}#aurIntro .aurChoices{display:flex;gap:12px;margin:12px 0;flex-wrap:wrap}#aurIntro .aurChoice{flex:1;min-width:120px;display:flex;align-items:center;gap:12px;background:#233943;color:#fff;border:1px solid #77948e;border-radius:12px;padding:8px;cursor:pointer;text-align:left}#aurIntro .aurChoice[aria-pressed=true]{border:2px solid #f1d49a;background:#3e4f45}#aurIntro .aurChoice img{height:104px;width:80px;object-fit:contain;background:#c4c9c6;border-radius:6px}#aurIntro progress{width:100%;height:12px;accent-color:#e2c184}#aurIntro .aurEnter{width:100%;margin:10px 0;padding:12px;border:0;border-radius:8px;background:#e4c78f;color:#182b2b;font:700 16px system-ui;cursor:pointer}#aurIntro button:disabled{opacity:.45;cursor:default}#aurIntro small{color:#c4d2d3}#aurIntro #aurLoadMsg{min-height:24px;color:#e5d7b9}
+</style><style>@font-face{font-family:AuralisTitle;src:url('titulo.ttf') format('truetype');font-display:swap}
+#aurIntro{position:fixed;inset:0;z-index:100010;padding:0;display:block;overflow:hidden;background:#172329;color:#fff2d8;font:15px Georgia,serif;isolation:isolate}#aurIntro[hidden],#aurIntro [hidden]{display:none!important}
+#aurIntro *{box-sizing:border-box}#aurIntro .aur90Backdrop{position:absolute;inset:0;background:url('camp.png') center/cover no-repeat;z-index:-3}#aurIntro .aur90Shade{position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#101a23b0 0%,#101a2320 48%,#0d171a08 60%,#0d171a8c 100%),linear-gradient(0deg,#0a131be8,transparent 25%,transparent 80%,#30231f24)}
+#aurIntro .aur90Brand{position:absolute;left:8%;top:5%;width:40%;text-align:center;text-shadow:0 3px 25px #24160a99}#aurIntro .aur90Brand>span{font:10px system-ui;letter-spacing:.42em;color:#f7ddad}#aurIntro h1{font:400 clamp(86px,10vw,160px)/1.05 AuralisTitle,Georgia,serif;letter-spacing:.025em;color:#fff1d1;margin:14px 0 0}#aurIntro .aur90Rule{display:flex;align-items:center;gap:18px;justify-content:center;color:#dbb877;font-size:14px;margin-top:-6px}#aurIntro .aur90Rule:before,#aurIntro .aur90Rule:after{content:'';height:1px;width:29%;background:linear-gradient(90deg,transparent,#e5bf7d)}#aurIntro .aur90Rule:after{transform:rotate(180deg)}
+#aurIntro .aur90Nav{position:absolute;top:43%;left:12%;width:33%;display:grid;gap:12px}#aurIntro button{cursor:pointer;font:inherit}#aurIntro .aur90Nav button{position:relative;text-align:left;color:#fff1d8;border:0;border-radius:0;background:transparent;padding:12px 20px;margin:0;font:small-caps 27px Georgia,serif;letter-spacing:.055em;text-shadow:0 2px 10px #0009;transition:background .2s,transform .2s}#aurIntro .aur90Nav button:before{content:'\25c6';position:absolute;left:-10px;top:20px;font-size:10px;color:#e5bd74;opacity:0}#aurIntro .aur90Nav button:hover,#aurIntro .aur90Nav button:focus-visible{background:linear-gradient(90deg,#c79a5233,transparent);transform:translateX(7px);outline:none}#aurIntro .aur90Nav button:hover:before,#aurIntro .aur90Nav button:focus-visible:before{opacity:1}#aurIntro .aur90Nav button span{display:block;font:11px system-ui;letter-spacing:.09em;margin-top:7px;color:#d4c8b4}#aurIntro button:disabled{opacity:.55;cursor:wait}
+#aurIntro .aur90Hero{position:absolute;right:2%;top:25%;width:29%;height:66%;background:radial-gradient(ellipse at 50% 65%,#11212455,transparent 68%)}#aurIntro .aur90HeroTop{text-align:center;font:10px system-ui;letter-spacing:.28em;color:#ecd3a4}#aur90Viewport{position:relative;width:100%;height:calc(100% - 78px);min-height:180px;touch-action:pan-y;cursor:grab}#aur90Viewport canvas{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;z-index:0!important}#aur90ModelStatus{position:absolute;top:48%;width:100%;text-align:center;font:12px system-ui;color:#d3c4a9}#aurIntro .aur90Picker{display:flex;align-items:center;justify-content:center;gap:18px;text-align:center}#aurIntro .aur90Picker button{background:#15202677;color:#f3d7a2;border:1px solid #b9955566;border-radius:50%;width:38px;height:38px;font:28px Georgia;margin:0;padding:0}#aurIntro .aur90Picker strong{font:small-caps 19px Georgia;letter-spacing:.1em}#aurIntro .aur90Picker small{display:block;font:9px system-ui;letter-spacing:.05em;color:#d8c7ab;margin-top:7px}
+#aurIntro .aur90Footer{position:absolute;left:4%;right:4%;bottom:3%;display:flex;justify-content:space-between;align-items:center;gap:12px;font:9px system-ui;letter-spacing:.15em;color:#d2c0a0}#aur90Status{max-width:45%;text-align:center;letter-spacing:.04em}#aurIntro dialog{color:#f8ead4;background:linear-gradient(145deg,#263733fa,#101c24fc);border:1px solid #bb995e88;border-radius:7px;padding:32px;width:min(640px,92vw);max-height:90vh;overflow:auto;box-shadow:0 25px 100px #0009;font:14px system-ui}#aurIntro dialog::backdrop{background:#080e16aa;backdrop-filter:blur(7px)}#aurIntro dialog small{font:9px system-ui;letter-spacing:.25em;color:#d8b879}#aurIntro dialog h2{font:32px Georgia;color:#f5deb3;margin:10px 0 25px}#aurIntro .aur90Close{position:absolute;right:14px;top:12px;border:0;background:transparent;color:#f3dfbf;font:28px Georgia;padding:0;margin:0}#aurIntro .aur90SettingsGrid{display:grid;grid-template-columns:1fr 1fr;gap:20px 24px}#aurIntro .aur90SettingsGrid label{display:block;margin:0;font:12px system-ui;color:#e5d9c7}#aurIntro select{display:block;margin-top:8px;width:100%;background:#101b20;color:#f6e4c6;border:1px solid #8c795d88;border-radius:4px;padding:10px}#aurIntro input[type=range]{display:block;width:100%;margin-top:14px;accent-color:#d4ad6e}#aurIntro input[type=checkbox]{display:block;margin-top:16px;accent-color:#d4ad6e;width:19px;height:19px}#aurIntro output{float:right;color:#d6b77f}#aurIntro .aur90DialogActions{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}#aurIntro .aur90DialogActions button{background:#d8bb80;color:#142126;border:1px solid #d8bb80;padding:10px 15px;font:12px system-ui;border-radius:4px;margin:0}#aurIntro .aur90DialogActions button:not(:last-child){background:transparent;color:#e4d2b3;border-color:#a18c6655}#aurIntro .aur90Note{font:10px system-ui;color:#aebbb5;margin-top:18px}#aurIntro :focus-visible{outline:2px solid #ffe1a0;outline-offset:5px}
+.aur90Embers{position:absolute;inset:0;pointer-events:none;z-index:-1;overflow:hidden}.aur90Embers i{position:absolute;width:3px;height:3px;background:#ffb85d;box-shadow:0 0 9px #ff9a37;border-radius:50%;left:51%;bottom:20%;animation:aur90Float 7s linear infinite;animation-delay:calc(var(--i)*-.39s);opacity:0}@keyframes aur90Float{0%{transform:translate(0,0);opacity:0}20%{opacity:.8}100%{transform:translate(calc(var(--i)*5px - 40px),-260px);opacity:0}}#aurIntro.aur90Reduced *{animation:none!important;transition:none!important}body.aurBooting>#bootBanner{display:none!important}body:has(#aurIntro:not([hidden])){overflow:hidden}
+@media(max-width:760px){#aurIntro .aur90Brand{left:3%;width:64%;top:7%}#aurIntro h1{font-size:90px}#aurIntro .aur90Brand>span{font-size:8px;letter-spacing:.22em}#aurIntro .aur90Nav{left:5%;top:43%;width:49%;gap:9px}#aurIntro .aur90Nav button{font-size:21px;padding:10px}#aurIntro .aur90Nav button span{font-size:9px}#aurIntro .aur90Hero{width:46%;right:0;top:29%;height:60%}#aurIntro .aur90Picker{gap:6px}#aurIntro .aur90Picker small{font-size:8px;max-width:110px}#aurIntro .aur90Picker strong{font-size:15px}#aurIntro .aur90Footer{font-size:7px;letter-spacing:.02em;bottom:2%}#aurIntro .aur90Footer>span:first-child{display:none}#aur90Status{max-width:65%}#aurIntro .aur90SettingsGrid{gap:16px}#aurIntro dialog{padding:24px}}
+</style><style>#aurIntro .aur90Nav{gap:3px!important;top:39%!important}
+#aurIntro .aur90Nav button{padding:8px 12px!important}
+#device117{position:absolute;top:max(12px,env(safe-area-inset-top));right:3%;background:#102326eb;color:#ffe8b0;border:1px solid #bb995b;border-radius:24px;padding:9px 14px;font:600 15px Georgia;z-index:20}
+#aurIntro .aur90Footer{pointer-events:none}
+#aurIntro #aur90Status{color:#ffe6af!important}
+html[data-mode=mobile] .aur90Embers{display:none!important}
+@media(max-height:630px),(max-width:620px){
+#aurIntro .aur90Nav button span,#aurIntro .aur90Footer span:first-child,#aurIntro .aur90Footer span:last-child{display:none!important}
+#aurIntro .aur90Nav{top:38%!important;left:5%!important;width:49%!important;transform:none!important;gap:0!important}
+#aurIntro .aur90Nav button{font-size:clamp(15px,4.7vh,21px)!important;min-height:35px!important;padding:5px 8px!important}
+#aurIntro h1{font-size:min(16vh,16vw)!important}
+#aurIntro .aur90Footer{bottom:1%!important;justify-content:center!important}
+#aurIntro #aur90Status{font-size:12px!important;letter-spacing:0}
+#aur90Dialog{max-height:90dvh!important;overflow:auto!important}
+#device117{font-size:13px;padding:8px 10px;top:7px}
+}
+@media(orientation:portrait) and (max-width:620px){
+#aurIntro .aur90Brand{top:11%!important;left:5%!important;width:90%!important}
+#aurIntro .aur90Nav{top:33%!important;width:90%!important}
+#aurIntro .aur90Nav button{text-align:center!important;min-height:44px!important}
+#aurIntro .aur90Hero{top:64%!important;bottom:6%!important;left:8%!important;width:84%!important;height:auto!important}
+#aurIntro .aur90HeroTop,#aur90Viewport{display:none!important}
+}
+#aurIntro select#device117{width:auto;margin:0;background:#102326eb;color:#ffe8b0;border:1px solid #bb995b;border-radius:24px;padding:8px 12px;font:600 14px Georgia;max-width:48vw}
+@media(max-height:500px){#aurIntro select#device117{right:2%;top:8px;font-size:13px}#aurIntro .aur90Brand{top:7%!important}}
+@media(min-height:631px) and (max-height:800px){#aurIntro .aur90Nav{top:35%!important;gap:0!important}#aurIntro .aur90Nav button{padding:5px 12px!important}}
+</style><script>(()=>{
+const q=new URLSearchParams(location.search);
+const ua=navigator.userAgent;
+const touch=navigator.maxTouchPoints>0;
+const mobile=!!navigator.userAgentData?.mobile||/Android|iPhone|iPad|iPod|Mobile/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)||(touch&&matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<750&&!/Windows NT/.test(ua));
+const auto=q.get('simular')==='celular'&&window!==top?'mobile':mobile?'mobile':'pc';
+let choice='auto';
+try{choice=localStorage.getItem('auralis.device117')||'auto'}catch{}
+if(!['auto','pc','mobile'].includes(choice))choice='auto';
+window.isPhone117=(choice==='auto'?auto:choice)==='mobile';
+document.documentElement.dataset.mode=isPhone117?'mobile':'pc';
+window.addEventListener('DOMContentLoaded',()=>{
+ const select=document.getElementById('device117');
+ if(!select)return;
+ select.options[0].textContent='Auto · '+(auto==='mobile'?'Celular':'PC');
+ select.value=choice;
+ select.onchange=()=>{
+  choice=select.value;
+  try{localStorage.setItem('auralis.device117',choice)}catch{}
+  window.isPhone117=(choice==='auto'?auto:choice)==='mobile';
+  document.documentElement.dataset.mode=isPhone117?'mobile':'pc';
+  window.refreshMode117();
+ };
+ document.getElementById('party117').onclick=()=>{
+  window.party117Requested=true;window.__aur90Launch?.('party');
+ };
+});
+})();
+</script></head><body><main hidden><h1>Auralis RPG</h1><p>V1.19 &mdash; Povos de Auralis</p><progress id="oldbar" max="100" value="0"></progress><p id="oldmsg">Preparando o jogo...</p></main><section id="aurIntro" aria-label="Menu principal de Auralis">
+ <div class="aur90Backdrop"></div><div class="aur90Shade"></div><div class="aur90Embers" aria-hidden="true"></div>
+ <header class="aur90Brand"><span>UM MUNDO ALÉM DAS NUVENS</span><h1>Auralis</h1><div class="aur90Rule">&#10022;</div></header>
+ <select id="device117" aria-label="Modo de jogo"><option value="auto">Automático</option><option value="pc">PC</option><option value="mobile">Celular</option></select><nav class="aur90Nav" aria-label="Menu principal"><button id="aur90Continue" hidden>Continuar <span>Retorne à sua jornada</span></button><button id="aur90New">Novo jogo <span>Uma nova aventura começa</span></button><button id="party117">Multijogador</button><button id="aur90Settings">Configurações <span>Prepare o seu mundo</span></button></nav>
+ <aside class="aur90Hero" aria-label="Escolha de personagem"><div class="aur90HeroTop">SEU AVENTUREIRO</div><div id="aur90Viewport"><span id="aur90ModelStatus">Escolha seu aventureiro</span></div><div class="aur90Picker"><button id="aur90Prev" aria-label="Personagem anterior">‹</button><div><strong id="aur90Gender">Masculino</strong><small>Escolha quem viverá esta jornada</small></div><button id="aur90Next" aria-label="Próximo personagem">›</button></div></aside>
+ <footer class="aur90Footer"><span>&#10023; &nbsp; OS ECOS DA GRANDE RUPTURA</span><span id="aur90Status" role="status" aria-live="polite"></span><span>V1.19 · AURALIS RPG</span></footer>
+ <dialog id="aur90Dialog" aria-labelledby="aur90SettingsTitle"><form method="dialog"><button class="aur90Close" aria-label="Fechar configurações">×</button></form><small>AJUSTE SUA EXPERIÊNCIA</small><h2 id="aur90SettingsTitle">Configurações</h2><div class="aur90SettingsGrid">
+ <label id="mobileLabel119" hidden>Resolução do jogo<select id="quality119"><option value="hd">HD · 720p</option><option value="plus">HD+ · 900p</option><option value="eco">Economia · 480p</option></select></label><label>Qualidade gráfica<select data-setting="profile"><option value="performance">Econômico</option><option value="balanced">Equilibrado</option><option value="high">Alto</option><option value="ultra">Ultra</option></select></label>
+ <label>Densidade da vegetação<select data-setting="density"><option value="0.35">Baixa</option><option value="0.65">Média</option><option value="1">Alta</option><option value="1.3">Abundante</option></select></label>
+ <label>Sombras<select data-setting="shadows"><option value="off">Desativadas</option><option value="economy">Baixas</option><option value="balanced">Médias</option><option value="high">Altas</option></select></label>
+ <label>Resolução dinâmica<input data-setting="dynamic" type="checkbox"></label>
+ <label>Volume geral <output data-value="volume"></output><input data-setting="volume" type="range" min="0" max="100"></label>
+ <label>Efeitos sonoros <output data-value="effects"></output><input data-setting="effects" type="range" min="0" max="100"></label>
+ <label>Sensibilidade da câmera <output data-value="sensitivity"></output><input data-setting="sensitivity" type="range" min="25" max="250" step="5"></label>
+ <label>Reduzir movimento<input data-setting="reducedMotion" type="checkbox"></label>
+ </div><div class="aur90DialogActions"><button id="aur90Fullscreen">Tela cheia</button><button id="aur90Defaults">Restaurar padrão</button><button id="aur90Done">Concluir</button></div><p class="aur90Note">Preferências salvas automaticamente neste navegador.</p></dialog>
+ <dialog id="aur90Confirm"><h2>Começar outra jornada?</h2><p>O progresso atual será substituído. Uma cópia de segurança será preservada neste navegador.</p><div class="aur90DialogActions"><button id="aur90CancelNew">Voltar</button><button id="aur90ConfirmNew">Começar novo jogo</button></div></dialog>
+ <div hidden><progress id="bar" max="100"></progress><p id="msg"></p><progress id="aurLoadBar" max="100"></progress><p id="aurLoadMsg"></p><button id="aurEnter"></button></div>
+</section>
+<script>(()=>{
+ const $=id=>document.getElementById(id),root=$('aurIntro');
+ let defaults={profile:'balanced',density:1,shadows:'balanced',dynamic:true,volume:65,effects:80,sensitivity:100,reducedMotion:matchMedia('(prefers-reduced-motion: reduce)').matches};
+ let settings={...defaults};try{settings={...defaults,...JSON.parse(localStorage.getItem('auralis.v090.menu')||'{}')};}catch{}
+ window.__aur90Settings=settings;
+ function saved(){for(const key of ['auralis.v05530.adventure','auralis.v05530.adventure.backup'])try{const p=JSON.parse(localStorage.getItem(key));if(p?.version===1&&p.player&&[p.player.x,p.player.y,p.player.z].every(Number.isFinite))return p;}catch{}return null;}
+ window.__aur90Saved=saved();$('aur90Continue').hidden=!window.__aur90Saved;
+ window.__aurSelectedAvatar=window.__aurSelectedAvatar||window.__aur90Saved?.player?.gender||'male';
+ function choose(g){window.__aurSelectedAvatar=g;$('aur90Gender').textContent=g==='female'?'Feminino':'Masculino';window.__aur90Preview?.(g);}
+ choose(window.__aurSelectedAvatar);
+ for(const id of ['aur90Prev','aur90Next'])$(id).onclick=()=>choose(window.__aurSelectedAvatar==='male'?'female':'male');
+ function sync(){for(const e of root.querySelectorAll('[data-setting]')){const k=e.dataset.setting;if(e.type==='checkbox')e.checked=!!settings[k];else e.value=String(settings[k]);const out=root.querySelector('[data-value="'+k+'"]');if(out)out.textContent=settings[k]+'%';}root.classList.toggle('aur90Reduced',settings.reducedMotion);}
+ function persist(){window.__aur90Settings=settings;try{localStorage.setItem(isPhone117?'auralis.mobile117.menu':'auralis.v090.menu',JSON.stringify(settings));}catch{$('aur90Status').textContent='Não foi possível salvar as preferências neste navegador.';}sync();window.__aur90Apply?.(settings);}
+ for(const e of root.querySelectorAll('[data-setting]'))e.oninput=()=>{settings[e.dataset.setting]=e.type==='checkbox'?e.checked:e.tagName==='SELECT'&&e.dataset.setting!=='density'?e.value:Number(e.value);persist();};
+ $('aur90Settings').onclick=()=>{$('aur90Dialog').showModal();};
+ $('aur90Done').onclick=()=>$('aur90Dialog').close();
+ $('aur90Defaults').onclick=()=>{settings={...defaults};persist();};
+ $('aur90Fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{$('aur90Status').textContent='Tela cheia indisponível neste navegador.';}};
+ function request(mode){if(window.__aur90Busy)return;window.__aur90Requested=mode;if(mode==='continue'&&window.__aur90Saved?.player?.gender)choose(window.__aur90Saved.player.gender);$('aur90Status').textContent='Preparando sua jornada…';window.__aur90Launch?.(mode);}
+ $('aur90Continue').onclick=()=>request('continue');
+ $('aur90New').onclick=()=>{if(window.__aur90Saved)$('aur90Confirm').showModal();else request('new');};
+ $('aur90CancelNew').onclick=()=>$('aur90Confirm').close();
+ $('aur90ConfirmNew').onclick=()=>{try{
+  const keys=['auralis.v05530.adventure','auralis.v05530.adventure.backup','auralis.v045.bag','auralis.v0451.economy','auralis.v0452.wear','auralis.v047.life','auralis.v0483.builds'];
+  const backup={};for(const k of keys){const v=localStorage.getItem(k);if(v!==null)backup[k]=v;}
+  localStorage.setItem('auralis.v090.previousAdventure',JSON.stringify(backup));
+  sessionStorage.setItem('auralis.v090.pendingNew',window.__aurSelectedAvatar);
+  for(const k of keys)localStorage.removeItem(k);location.reload();
+ }catch{$('aur90Confirm').close();$('aur90Status').textContent='Não foi possível preservar a aventura atual. Libere espaço e tente novamente.';}};
+ for(let i=0;i<18;i++){const ember=document.createElement('i');ember.style.setProperty('--i',i);root.querySelector('.aur90Embers').append(ember);}
+ if(!window.__aur90InputGuard){window.__aur90InputGuard=true;addEventListener('keydown',e=>{if(document.getElementById('aurIntro')?.hidden===false)e.stopImmediatePropagation();},true);}
+ const qual=document.getElementById('quality119');
+ try{qual.value=localStorage.getItem('quality119')||'hd'}catch{}
+ qual.onchange=()=>{window.pref119=qual.value;try{localStorage.setItem('quality119',qual.value)}catch{}};
+ window.pref119=qual.value;
+ const pcDefaults={...defaults};
+ window.refreshMode117=()=>{
+ document.getElementById('mobileLabel119').style.display=isPhone117?'grid':'none';
+ document.getElementById('mobileLabel119').hidden=!isPhone117;
+ for(const k of ['profile','dynamic'])root.querySelector('[data-setting="'+k+'"]').closest('label').style.display=isPhone117?'none':'grid';
+ defaults=isPhone117?{...pcDefaults,profile:'performance',density:.35,shadows:'economy'}:{...pcDefaults};
+ settings={...defaults};try{Object.assign(settings,JSON.parse(localStorage.getItem(isPhone117?'auralis.mobile117.menu':'auralis.v090.menu')||'{}'))}catch{}
+ if(isPhone117)Object.assign(settings,{profile:'performance',density:.35,shadows:'economy',dynamic:true});
+ for(const e of root.querySelectorAll('[data-setting]'))if(['profile','density','shadows','dynamic'].includes(e.dataset.setting))e.disabled=isPhone117;
+ window.__aur90Settings=settings;sync()
+ };refreshMode117();try{const pending=sessionStorage.getItem('auralis.v090.pendingNew');if(pending){choose(pending);window.__aur90Requested='new';}}catch{}
+ if(window.__aur90Requested)$('aur90Status').textContent='Preparando sua jornada…';
+})();
+</script><script>
+document.querySelectorAll("[data-avatar]").forEach(b=>b.onclick=()=>{window.__aurSelectedAvatar=b.dataset.avatar;document.querySelectorAll("[data-avatar]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));});
+
+'use strict';
+window.addEventListener('DOMContentLoaded',async()=>{
+ const bar=document.getElementById('bar'),msg=document.getElementById('msg');
+ try{
+  if(typeof DecompressionStream!=='function')throw Error('Use a recent Chrome or Edge version.');
+  if(!window.__aur90Requested&&!window.party117Requested)await new Promise(r=>window.__aur90Launch=r);
+  window.__aur90Launch=null;
+  document.querySelectorAll('#aurIntro button,#device117').forEach(b=>b.disabled=true);
+  const status=document.getElementById('aur90Status');status.textContent='Preparando arquivos…';
+  const profile=await fetch(isPhone117?'mobile119.json':'pc118.json').then(r=>r.json());
+  const {packs,meta}=profile;
+
+  // Only content-addressed resources use a persistent HTTP cache.
+  const depth=isPhone117?2:4,queue=[];
+  const models118=new Map();
+  const assetURL=(b,i)=>{const key='auralis-model:'+i;models118.set(key,b.byteLength===b.buffer.byteLength?b.buffer:b.slice().buffer);return key};
+  window.models118=models118;
+  async function getBin(i){
+    const file=packs[i], hashed=/^a?[a-f0-9]{16}\.bin$/.test(file);
+    for(let n=0;n<3;n++){
+      try{
+        const res=await fetch(file,{cache:n?'reload':hashed?'force-cache':'default'});
+        if(!res.ok)throw Error(String(res.status));
+        const bytes=new Uint8Array(await res.arrayBuffer());
+        if(!bytes.length)throw Error('vazio');
+        return bytes;
+      }catch(err){
+        if(n===2)throw Error('Falha ao baixar pacote '+(i+1)+' · '+err.message);
+        await new Promise(r=>setTimeout(r,500*(n+1)));
+      }
+    }
   }
-  current=null;for(const [id,size,hash] of profile.extra){
-    const bytes=await inflate(await take());
-    if(bytes.length!==size)throw Error('Modelo incompleto');
-    if(globalThis.crypto?.subtle&&Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join('')!==hash)throw Error('Modelo inválido');
-    models118.set(id,bytes.buffer);
-  }
-  const compressed=await take();
-  const raw=await inflate(compressed);
-  if(raw.length!==profile.size)throw Error('Incomplete game code.');
-  if(globalThis.crypto?.subtle){const h=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',raw)),x=>x.toString(16).padStart(2,'0')).join('');if(h!==profile.sha)throw Error('Corrupt game code.');}
-  const game=utf.decode(raw);
-  bar.value=35;status.textContent=msg.textContent='Iniciando o mundo...';const selected=window.__aurSelectedAvatar;await new Promise(r=>setTimeout(r,0));
-  document.open();window.__aurAssets=assets;window.__aurSingleVerified=true;window.__aurSelectedAvatar=selected;document.write(game);document.close();
- }catch(e){const again=document.getElementById('aur90New');again.disabled=false;again.textContent='Recarregar';again.onclick=()=>location.reload();msg.textContent='Falha ao abrir: '+e.message;document.getElementById('aur90Status').textContent='Não foi possível abrir o mundo: '+e.message;console.error(e);}
-});
+  let packet=0,position=0,current=null;
+  function prime(){
+    while(queue.length<depth && packet<packs.length){
+      queue.push(getBin(packet++).catch(error=>({error})));
+    }
+  }
+  async function take(){
+    const result=await queue.shift();
+    if(result.error)throw result.error;
+    prime();return result;
+  }
+  prime();
+  let paint=performance.now();
+  async function inflate(b){return new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer());}
+  function to64(b){if(typeof b.toBase64==='function')return b.toBase64();let a=[];for(let i=0;i<b.length;i+=24576)a.push(btoa(String.fromCharCode(...b.subarray(i,i+24576))));return a.join('');}
+  const utf=new TextDecoder('utf-8',{fatal:true}),assets=new Array(meta.length);
+  for(let i=0;i<meta.length;i++){
+   const [size,rawSize,method,mode,prefix,hash]=meta[i];
+   if(!current||position===current.length){
+    current=null;current=await take();position=0;
+   }
+   let b=current.subarray(position,position+size);position+=size;
+   if(method)b=await inflate(b);
+   if(b.length!==rawSize)throw Error('Invalid asset length '+i);
+   if(globalThis.crypto?.subtle){const digest=await crypto.subtle.digest('SHA-256',b);const hex=Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,'0')).join('');if(hex!==hash)throw Error('Corrupt asset '+i);}
+   assets[i]=mode===1&&prefix.startsWith('data:model/gltf-binary')?assetURL(b,i):mode===2?(b.length===current.length?b:b.slice()):mode===1?prefix+to64(b):utf.decode(b);
+   if(performance.now()-paint>48||i===meta.length-1){paint=performance.now();bar.value=34*(i+1)/meta.length;status.textContent=msg.textContent='Carregando recursos: '+(i+1)+' / '+meta.length;await new Promise(r=>setTimeout(r,0));}
+  }
+  current=null;for(const [id,size,hash] of profile.extra){
+    const bytes=await inflate(await take());
+    if(bytes.length!==size)throw Error('Modelo incompleto');
+    if(globalThis.crypto?.subtle&&Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join('')!==hash)throw Error('Modelo inválido');
+    models118.set(id,bytes.buffer);
+  }
+  const compressed=await take();
+  const raw=await inflate(compressed);
+  if(raw.length!==profile.size)throw Error('Incomplete game code.');
+  if(globalThis.crypto?.subtle){const h=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',raw)),x=>x.toString(16).padStart(2,'0')).join('');if(h!==profile.sha)throw Error('Corrupt game code.');}
+  const game=utf.decode(raw);
+  bar.value=35;status.textContent=msg.textContent='Iniciando o mundo...';const selected=window.__aurSelectedAvatar;await new Promise(r=>setTimeout(r,0));
+  document.open();window.__aurAssets=assets;window.__aurSingleVerified=true;window.__aurSelectedAvatar=selected;document.write(game);document.close();
+ }catch(e){const again=document.getElementById('aur90New');again.disabled=false;again.textContent='Recarregar';again.onclick=()=>location.reload();msg.textContent='Falha ao abrir: '+e.message;document.getElementById('aur90Status').textContent='Não foi possível abrir o mundo: '+e.message;console.error(e);}
+});
 </script></body></html>
